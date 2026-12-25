@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocketweave"
+version = "0.0.0"
+description = "A multitask model for small-molecule drug discovery"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache 2.0"}
+authors = [
+    {name = "da koes group"}
+]
+dependencies = [
+    "hydra-core",
+    "pytorch-lightning",
+    "rdkit>=2023.09.4",
+    "pystow",
+    "einops",
+    "zarr>=3.0",
+    "jupyterlab",
+    "rich",
+    "matplotlib",
+    "biotite",
+    "pyarrow",
+    "wandb",
+    "useful_rdkit_utils",
+    "py3Dmol",
+    "tqdm",
+    "peppr",
+    "plinder",
+    "scipy",
+    "pandas",
+    "numpy",
+    "joblib",
+    "scikit-learn",
+    "seaborn",
+    "umap-learn",
+    "pynndescent",
+    "duckdb",
+    "mols2grid",
+    "posebusters"
+]
+
+[tool.setuptools.packages.find]
+include = ["pocketweave*", "pipelines*", "workflows*", "configs*"]
+
+[project.scripts]
+pocketweave = "pocketweave.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+pocketweave = ["LICENSE", "constants/*.pkl", "constants/radius_edge_approximators/*.pt", "eval/pb_config/*.yaml"]
+configs = ["**/*.yaml", "*.yaml"]
+pipelines = ["pharmit_dataset/*.npz", "pharmit_dataset/*.yml", "docking_eval/eval_idx_files/*.csv"]
